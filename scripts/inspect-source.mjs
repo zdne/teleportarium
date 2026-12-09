@@ -34,7 +34,8 @@ for (const card of cards) {
   const dp = headingSpans[1]?.textContent.trim().match(/^(\d+)\s*DP$/);
   if (dp) {
     const name = titleCase(rawName);
-    const enhancements = [...card.querySelectorAll('li')].map(row => {
+    // Some enhancements have a separate, unpriced LEADER annotation.
+    const enhancements = [...card.querySelectorAll('li:not(.no-leaders)')].map(row => {
       const spans = [...row.querySelectorAll('span')];
       const label = spans[0].textContent.trim();
       return { id: slug(label), label, points: parsePrice(spans.at(-1)?.textContent, `${name} / ${label}`) };

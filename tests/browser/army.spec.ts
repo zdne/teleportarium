@@ -5,6 +5,7 @@ test('complete list workflow, keyboard, persistence and mobile', async ({ page }
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Workhorse', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Army points' })).toContainText('2,000');
+  await page.getByLabel('Points source / MFM').selectOption('space-marines-2026-09');
   const addUnit = async (bucket: string, query: string, choice?: string) => {
     await page.getByRole('button', { name: `Add unit to ${bucket}` }).click();
     await page.getByLabel('Search units').fill(query);
@@ -13,19 +14,19 @@ test('complete list workflow, keyboard, persistence and mobile', async ({ page }
     await expect(page.getByRole('dialog')).toHaveCount(0);
   };
   await addUnit('Workhorse', 'cAlGaR');
-  await expect(page.locator('.bucket').first().locator('.bucket-subtotal')).toContainText('155');
+  await expect(page.getByRole('region', { name: 'Workhorse', exact: true }).locator('.bucket-subtotal')).toContainText('155');
   await expect(page.locator('.remaining strong')).toHaveText('1,845');
   await addUnit('Workhorse', 'Captain with Jump Pack');
   await addUnit('Hammer', 'Hellblaster', '10 models 220 pts');
   await addUnit('Hammer', 'Hellblaster', '5 models 110 pts');
   await addUnit('Hammer', 'Centurion Assault', '3 models 150 pts');
   await addUnit('Utility', 'Wardens');
-  await page.getByLabel('Move Captain with Jump Pack').selectOption('hammer');
-  await expect(page.getByRole('region', { name: 'Hammer', exact: true })).toContainText('Captain with Jump Pack');
+  await page.getByRole('combobox', { name: 'Move Captain With Jump Pack', exact: true }).selectOption('hammer');
+  await expect(page.getByRole('region', { name: 'Hammer', exact: true })).toContainText('CAPTAIN WITH JUMP PACK');
   await page.getByRole('button', { name: 'Remove Wardens Of Ultramar' }).click();
-  const summary = await page.locator('.points-summary').innerText();
+  const summary = await page.locator('.points-summary').textContent();
   await page.reload();
-  await expect(page.locator('.points-summary')).toHaveText(summary);
+  await expect(page.locator('.points-summary')).toHaveText(summary!);
   await expect(page.locator('.unit-row')).toHaveCount(5);
   await page.getByRole('button', { name: 'Add unit to Utility' }).click();
   await expect(page.getByLabel('Search units')).toBeFocused();
@@ -78,4 +79,23 @@ test('unavailable storage shows a warning while edits still work', async ({ page
   await page.getByLabel('Search units').fill('Calgar');
   await page.locator('.picker-list button').click();
   await expect(page.locator('.unit-row')).toHaveCount(1);
+});
+test('December registers price chapter units and restore the selected Chaos source', async ({ page }) => {
+  await page.goto('/');
+  const source = page.getByLabel('Points source / MFM');
+  await expect(source).toHaveValue('space-marines-2026-12');
+  for (const [name, points] of [['Iron Father Feirros', 105], ['Commander Dante', 130]] as const) {
+    await page.getByRole('button', { name: 'Add unit to Hammer' }).click();
+    await page.getByLabel('Search units').fill(name);
+    await page.getByRole('button', { name: `${name} ${points} pts` }).click();
+  }
+  await expect(page.locator('.stat strong').first()).toHaveText('235');
+  await source.selectOption('emperors-children-2026-12');
+  await page.getByRole('button', { name: 'Add unit to Hammer' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Unit register / Emperor’s Children');
+  await page.getByLabel('Search units').fill('Fulgrim');
+  await page.getByRole('button', { name: 'Fulgrim 315 pts' }).click();
+  await page.reload();
+  await expect(source).toHaveValue('emperors-children-2026-12');
+  await expect(page.locator('.stat strong').first()).toHaveText('315');
 });

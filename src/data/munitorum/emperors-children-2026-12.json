@@ -1,0 +1,591 @@
+{
+  "id": "emperors-children-2026-12",
+  "faction": "Emperor’s Children",
+  "label": "Emperor’s Children — December 2026",
+  "source": "Warhammer Community Munitorum Field Manual",
+  "sourceUrl": "https://40k-rules.warhammer-community.com/en/emperors-children",
+  "updated": "2026-12-09",
+  "retrieved": "2026-12-09",
+  "dateVerified": true,
+  "sourceVersion": "v1.7",
+  "completeness": "All priced units, model-count tiers, wargear, detachments and enhancements on the Emperor’s Children faction points page, including Legions of Excess.",
+  "units": [
+    {
+      "id": "chaos-land-raider",
+      "name": "Chaos Land Raider",
+      "options": [
+        {
+          "id": "1-model-1st-to-2nd",
+          "label": "1 model · 1st to 2nd",
+          "points": 210
+        },
+        {
+          "id": "1-model-3rd",
+          "label": "1 model · 3rd+",
+          "points": 230
+        }
+      ]
+    },
+    {
+      "id": "chaos-rhino",
+      "name": "Chaos Rhino",
+      "options": [
+        {
+          "id": "1-model-1st-to-3rd",
+          "label": "1 model · 1st to 3rd",
+          "points": 75
+        },
+        {
+          "id": "1-model-4th",
+          "label": "1 model · 4th+",
+          "points": 85
+        }
+      ]
+    },
+    {
+      "id": "chaos-spawn",
+      "name": "Chaos Spawn",
+      "options": [
+        {
+          "id": "2-models",
+          "label": "2 models",
+          "points": 70
+        }
+      ]
+    },
+    {
+      "id": "chaos-terminators",
+      "name": "Chaos Terminators",
+      "options": [
+        {
+          "id": "5-models",
+          "label": "5 models",
+          "points": 155
+        }
+      ]
+    },
+    {
+      "id": "daemon-prince-of-slaanesh",
+      "name": "Daemon Prince Of Slaanesh",
+      "options": [
+        {
+          "id": "1-model-1st",
+          "label": "1 model · 1st",
+          "points": 165
+        },
+        {
+          "id": "1-model-2nd",
+          "label": "1 model · 2nd+",
+          "points": 180
+        }
+      ]
+    },
+    {
+      "id": "daemon-prince-of-slaanesh-with-wings",
+      "name": "Daemon Prince Of Slaanesh With Wings",
+      "options": [
+        {
+          "id": "1-model-1st",
+          "label": "1 model · 1st",
+          "points": 190
+        },
+        {
+          "id": "1-model-2nd",
+          "label": "1 model · 2nd+",
+          "points": 210
+        }
+      ]
+    },
+    {
+      "id": "daemonettes",
+      "name": "Daemonettes",
+      "options": [
+        {
+          "id": "10-models",
+          "label": "10 models",
+          "points": 90
+        }
+      ]
+    },
+    {
+      "id": "defiler",
+      "name": "Defiler",
+      "options": [
+        {
+          "id": "1-model-1st",
+          "label": "1 model · 1st",
+          "points": 300
+        },
+        {
+          "id": "1-model-2nd",
+          "label": "1 model · 2nd+",
+          "points": 350
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "heavy-reaper-autocannon",
+          "label": "Heavy Reaper Autocannon",
+          "points": 15
+        },
+        {
+          "id": "hades-lascannon",
+          "label": "Hades Lascannon",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "fiends",
+      "name": "Fiends",
+      "options": [
+        {
+          "id": "3-models",
+          "label": "3 models",
+          "points": 90
+        },
+        {
+          "id": "6-models",
+          "label": "6 models",
+          "points": 180
+        }
+      ]
+    },
+    {
+      "id": "flawless-blades",
+      "name": "Flawless Blades",
+      "options": [
+        {
+          "id": "3-models",
+          "label": "3 models",
+          "points": 95
+        },
+        {
+          "id": "6-models",
+          "label": "6 models",
+          "points": 190
+        }
+      ]
+    },
+    {
+      "id": "fulgrim",
+      "name": "Fulgrim",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 315
+        }
+      ]
+    },
+    {
+      "id": "heldrake",
+      "name": "Heldrake",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 155
+        }
+      ]
+    },
+    {
+      "id": "infractors",
+      "name": "Infractors",
+      "options": [
+        {
+          "id": "5-models",
+          "label": "5 models",
+          "points": 90
+        },
+        {
+          "id": "10-models",
+          "label": "10 models",
+          "points": 175
+        }
+      ]
+    },
+    {
+      "id": "keeper-of-secrets",
+      "name": "Keeper Of Secrets",
+      "options": [
+        {
+          "id": "1-model-1st-to-2nd",
+          "label": "1 model · 1st to 2nd",
+          "points": 265
+        },
+        {
+          "id": "1-model-3rd",
+          "label": "1 model · 3rd+",
+          "points": 280
+        }
+      ]
+    },
+    {
+      "id": "lord-exultant",
+      "name": "Lord Exultant",
+      "options": [
+        {
+          "id": "1-model-1st-to-2nd",
+          "label": "1 model · 1st to 2nd",
+          "points": 95
+        },
+        {
+          "id": "1-model-3rd",
+          "label": "1 model · 3rd+",
+          "points": 105
+        }
+      ]
+    },
+    {
+      "id": "lord-kakophonist",
+      "name": "Lord Kakophonist",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 70
+        }
+      ]
+    },
+    {
+      "id": "lucius-the-eternal",
+      "name": "Lucius The Eternal",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 130
+        }
+      ]
+    },
+    {
+      "id": "maulerfiend",
+      "name": "Maulerfiend",
+      "options": [
+        {
+          "id": "1-model-1st-to-2nd",
+          "label": "1 model · 1st to 2nd",
+          "points": 120
+        },
+        {
+          "id": "1-model-3rd",
+          "label": "1 model · 3rd+",
+          "points": 130
+        }
+      ]
+    },
+    {
+      "id": "noise-marines",
+      "name": "Noise Marines",
+      "options": [
+        {
+          "id": "6-models-1st-to-2nd",
+          "label": "6 models · 1st to 2nd",
+          "points": 150
+        },
+        {
+          "id": "6-models-3rd",
+          "label": "6 models · 3rd+",
+          "points": 165
+        }
+      ]
+    },
+    {
+      "id": "seekers",
+      "name": "Seekers",
+      "options": [
+        {
+          "id": "5-models",
+          "label": "5 models",
+          "points": 85
+        },
+        {
+          "id": "10-models",
+          "label": "10 models",
+          "points": 155
+        }
+      ]
+    },
+    {
+      "id": "shalaxi-helbane",
+      "name": "Shalaxi Helbane",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 315
+        }
+      ]
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "options": [
+        {
+          "id": "1-model",
+          "label": "1 model",
+          "points": 55
+        }
+      ]
+    },
+    {
+      "id": "tormentors",
+      "name": "Tormentors",
+      "options": [
+        {
+          "id": "5-models",
+          "label": "5 models",
+          "points": 85
+        },
+        {
+          "id": "10-models",
+          "label": "10 models",
+          "points": 170
+        }
+      ]
+    }
+  ],
+  "detachments": [
+    {
+      "id": "carnival-of-excess",
+      "name": "Carnival Of Excess",
+      "dp": 3,
+      "enhancements": [
+        {
+          "id": "dark-blessings",
+          "label": "Dark Blessings",
+          "points": 10
+        },
+        {
+          "id": "empyric-suffusion",
+          "label": "Empyric Suffusion",
+          "points": 15
+        },
+        {
+          "id": "possessed-blade",
+          "label": "Possessed Blade",
+          "points": 35
+        },
+        {
+          "id": "warp-walker",
+          "label": "Warp Walker",
+          "points": 35
+        }
+      ]
+    },
+    {
+      "id": "coterie-of-the-conceited",
+      "name": "Coterie Of The Conceited",
+      "dp": 3,
+      "enhancements": [
+        {
+          "id": "pledge-of-dark-glory",
+          "label": "Pledge of Dark Glory",
+          "points": 25
+        },
+        {
+          "id": "pledge-of-eternal-servitude",
+          "label": "Pledge of Eternal Servitude",
+          "points": 25
+        },
+        {
+          "id": "pledge-of-mortal-pain",
+          "label": "Pledge of Mortal Pain",
+          "points": 15
+        },
+        {
+          "id": "pledge-of-unholy-fortune",
+          "label": "Pledge of Unholy Fortune",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "id": "court-of-the-phoenician",
+      "name": "Court Of The Phoenician",
+      "dp": 2,
+      "enhancements": [
+        {
+          "id": "exalted-patron",
+          "label": "Exalted Patron",
+          "points": 15
+        },
+        {
+          "id": "soulstain-made-manifest",
+          "label": "Soulstain Made Manifest",
+          "points": 15
+        },
+        {
+          "id": "spiritsliver",
+          "label": "Spiritsliver",
+          "points": 20
+        },
+        {
+          "id": "tears-of-the-phoenix",
+          "label": "Tears of the Phoenix",
+          "points": 25
+        }
+      ]
+    },
+    {
+      "id": "elegant-brutes",
+      "name": "Elegant Brutes",
+      "dp": 1,
+      "enhancements": [
+        {
+          "id": "cacophonic-accompaniment",
+          "label": "Cacophonic Accompaniment",
+          "points": 20
+        },
+        {
+          "id": "frenzied-ferocity-upgrade",
+          "label": "Frenzied Ferocity (Upgrade)",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "frenzied-host",
+      "name": "Frenzied Host",
+      "dp": 1,
+      "enhancements": [
+        {
+          "id": "euphoric-crown",
+          "label": "Euphoric Crown",
+          "points": 20
+        },
+        {
+          "id": "howling-plate",
+          "label": "Howling Plate",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "mercurial-host",
+      "name": "Mercurial Host",
+      "dp": 2,
+      "enhancements": [
+        {
+          "id": "intoxicating-musk",
+          "label": "Intoxicating Musk",
+          "points": 20
+        },
+        {
+          "id": "loathsome-dexterity",
+          "label": "Loathsome Dexterity",
+          "points": 10
+        },
+        {
+          "id": "steeped-in-suffering",
+          "label": "Steeped in Suffering",
+          "points": 20
+        },
+        {
+          "id": "tactical-perfection",
+          "label": "Tactical Perfection",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "peerless-bladesmen",
+      "name": "Peerless Bladesmen",
+      "dp": 2,
+      "enhancements": [
+        {
+          "id": "blinding-speed",
+          "label": "Blinding Speed",
+          "points": 25
+        },
+        {
+          "id": "distortion",
+          "label": "Distortion",
+          "points": 25
+        },
+        {
+          "id": "faultless-opportunist",
+          "label": "Faultless Opportunist",
+          "points": 15
+        },
+        {
+          "id": "rise-to-the-challenge",
+          "label": "Rise to the Challenge",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "id": "rapid-evisceration",
+      "name": "Rapid Evisceration",
+      "dp": 2,
+      "enhancements": [
+        {
+          "id": "accomplished-tactician",
+          "label": "Accomplished Tactician",
+          "points": 35
+        },
+        {
+          "id": "heretek-adept",
+          "label": "Heretek Adept",
+          "points": 35
+        },
+        {
+          "id": "spearhead-striker",
+          "label": "Spearhead Striker",
+          "points": 20
+        },
+        {
+          "id": "sublime-prescience",
+          "label": "Sublime Prescience",
+          "points": 25
+        }
+      ]
+    },
+    {
+      "id": "slaaneshs-chosen",
+      "name": "Slaanesh’s Chosen",
+      "dp": 1,
+      "enhancements": [
+        {
+          "id": "eager-to-prove",
+          "label": "Eager to Prove",
+          "points": 15
+        },
+        {
+          "id": "proud-and-vainglorious",
+          "label": "Proud and Vainglorious",
+          "points": 20
+        },
+        {
+          "id": "repulsed-by-weakness",
+          "label": "Repulsed by Weakness",
+          "points": 25
+        },
+        {
+          "id": "slayer-of-champions",
+          "label": "Slayer of Champions",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "spectacle-of-slaughter",
+      "name": "Spectacle Of Slaughter",
+      "dp": 1,
+      "enhancements": [
+        {
+          "id": "beguiling-grotesquerie-upgrade",
+          "label": "Beguiling Grotesquerie (Upgrade)",
+          "points": 15
+        },
+        {
+          "id": "eager-patrons-upgrade",
+          "label": "Eager Patrons (Upgrade)",
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

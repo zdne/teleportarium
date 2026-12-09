@@ -1,6 +1,6 @@
 # Teleportarium
 
-A browser-only Space Marines army scratchpad. Assign units to Hammer, Workhorse
+A browser-only army scratchpad for Space Marines and Emperor’s Children. Assign units to Hammer, Workhorse
 and Utility, choose their points options, and experiment against a 2,000-point
 target. Duplicates and armies over the target are allowed. No army legality rules
 are enforced.
@@ -59,14 +59,14 @@ scripts/
 
 ## Dataset and assumptions
 
-The snapshot contains all **103 units displayed on the official Space Marines
+The original September snapshot contains all **103 units displayed on the official Space Marines
 page**, retrieved on 2026-09-26 from
 [Warhammer Community](https://mfm.warhammer-community.com/en/space-marines).
 Legends, detachments and enhancements are excluded. Unit labels retain the source
 wording with title casing; points come directly from its rendered price rows.
 There is no runtime scraping or synchronization.
 
-The source identifies itself as **v1.4**. The requested 2026-09-02 snapshot date
+That source identifies itself as **v1.4**. The requested 2026-09-02 snapshot date
 is retained as `updated`, but was not independently confirmed from the page;
 `dateVerified: false` and `retrieved` record this distinction.
 
@@ -88,9 +88,8 @@ header bands. Browser storage is local to the current origin/browser profile.
 
 ## Verification
 
-`npm run build` and `npm test` passed. Browser acceptance tests are included, but
-have **not been verified**: the required Playwright browser was unavailable, and
-manual browser testing was chosen instead.
+The December update passed the production build, unit tests and Playwright
+acceptance tests in Chrome, including faction switching and the mobile layout.
 
 Optional automated browser checks:
 
@@ -125,7 +124,15 @@ Missing units/options remain visible but do not contribute points. If an entire
 saved source is unavailable, the app displays a warning rather than silently
 using another edition’s prices.
 
-The default source is **Space Marines Codex — October 2026**, retrieved 2026-10-12
+New drafts default to the **December 2026 Space Marines** register. It combines
+the [Space Marines](https://40k-rules.warhammer-community.com/en/space-marines)
+points (including Iron Hands) with [Blood Angels](https://40k-rules.warhammer-community.com/en/blood-angels).
+Shared entries appear once. Select **Emperor’s Children — December 2026** for
+the [Emperor’s Children](https://40k-rules.warhammer-community.com/en/emperors-children)
+register, including Legions of Excess. Both snapshots use the points, wargear,
+detachments and enhancements from [v1.7, published December 9](https://40k-rules.warhammer-community.com/en/update-log).
+
+The **Space Marines Codex — October 2026** source remains selectable. It was retrieved 2026-10-12
 from the Blood Angels and Space Marines MFM pages. Both pages still say v1.5, but
 42 unit prices changed after the 2026-09-30 retrieval without a version bump. The
 pages give no date, so `updated` is the retrieval date and `dateVerified` is false.

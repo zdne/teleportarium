@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { munitorum } from '../src/data/munitorum/index.ts';
+import { findMunitorum, munitorum } from '../src/data/munitorum/index.ts';
 import { calculateTotalPoints, calculateBucketPoints, calculateRemainingPoints, calculateEntryPoints } from '../src/utils/points.ts';
 import { decodeArmy } from '../src/utils/storage.ts';
 import type { ArmyEntry } from '../src/types/army.ts';
@@ -25,23 +25,29 @@ test('corrupt saves reset; valid entries survive while malformed rows are discar
   assert.equal(army.munitorumId, 'old');
   assert.equal(calculateTotalPoints(army.entries, munitorum), 0);
 });
-test('dataset has unique identifiers and source-backed nonnegative options', () => {
-  assert.equal(munitorum.units.length, 101);
-  assert.equal(new Set(munitorum.units.map(unit => unit.id)).size, munitorum.units.length);
-  for (const unit of munitorum.units) {
-    assert.ok(unit.options.length);
-    assert.equal(new Set(unit.options.map(option => option.id)).size, unit.options.length);
-    for (const option of [...unit.options, ...(unit.upgrades ?? [])]) assert.ok(Number.isInteger(option.points) && option.points >= 0);
-  }
-  assert.equal(munitorum.detachments?.length, 25);
-  assert.equal(new Set(munitorum.detachments!.map(detachment => detachment.id)).size, munitorum.detachments!.length);
-  for (const detachment of munitorum.detachments!) {
-    assert.ok(Number.isInteger(detachment.dp) && detachment.dp > 0);
-    assert.ok(detachment.enhancements.length);
-    assert.equal(new Set(detachment.enhancements.map(enhancement => enhancement.id)).size, detachment.enhancements.length);
-    for (const enhancement of detachment.enhancements) assert.ok(Number.isInteger(enhancement.points) && enhancement.points >= 0);
-  }
-});
+for (const [sourceId, unitCount, detachmentCount] of [
+  ['space-marines-2026-12', 103, 25],
+  ['emperors-children-2026-12', 23, 10],
+] as const) {
+  test(`${sourceId} has unique identifiers and valid points for every entry`, () => {
+    const data = findMunitorum(sourceId)!;
+    assert.equal(data.units.length, unitCount);
+    assert.equal(new Set(data.units.map(unit => unit.id)).size, data.units.length);
+    for (const unit of data.units) {
+      assert.ok(unit.options.length);
+      assert.equal(new Set(unit.options.map(option => option.id)).size, unit.options.length);
+      for (const option of [...unit.options, ...(unit.upgrades ?? [])]) assert.ok(Number.isInteger(option.points) && option.points >= 0);
+    }
+    assert.equal(data.detachments?.length, detachmentCount);
+    assert.equal(new Set(data.detachments!.map(detachment => detachment.id)).size, data.detachments!.length);
+    for (const detachment of data.detachments!) {
+      assert.ok(Number.isInteger(detachment.dp) && detachment.dp > 0);
+      assert.ok(detachment.enhancements.length);
+      assert.equal(new Set(detachment.enhancements.map(enhancement => enhancement.id)).size, detachment.enhancements.length);
+      for (const enhancement of detachment.enhancements) assert.ok(Number.isInteger(enhancement.points) && enhancement.points >= 0);
+    }
+  });
+}
 test('attached upgrade quantities contribute to unit, bucket and army totals', () => {
   const entry: ArmyEntry = { instanceId: 'guard', unitId: 'terminator-squad', optionId: '5-models-1st-to-2nd', bucket: 'hammer', upgrades: [
     { upgradeId: 'cyclone-missile-launcher', quantity: 2 },
