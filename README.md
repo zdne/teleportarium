@@ -1,6 +1,6 @@
 # Teleportarium
 
-A browser-only army scratchpad for Space Marines and Emperor’s Children. Assign units to Hammer, Workhorse
+A browser-only army scratchpad for Space Marines and Emperor’s Children. Assign units to Heavy, Workhorse
 and Utility, choose their points options, and experiment against a 2,000-point
 target. Duplicates and armies over the target are allowed. No army legality rules
 are enforced.
@@ -27,7 +27,7 @@ link opens the official page only when clicked.
 
 ## Implementation
 
-- Three tactical buckets (plus Enhancements & Upgrades) with derived subtotals and used/remaining/limit points.
+- Heavy covers 225 points and up, Workhorse covers 115 to 220 points, and Utility covers units under 115 points. Each picker lists matching unit sizes first. You can still assign any unit manually.
 - Searchable, alphabetically sorted unit register with explicit option selection.
 - Duplicate units, removal, and moving entries via the small arrow control.
 - Automatic localStorage persistence and confirmation before clearing.
@@ -36,7 +36,7 @@ link opens the official page only when clicked.
 - Responsive dark reference-manual styling, native modal keyboard handling,
   focus restoration, and reduced-motion support.
 - Entries saved under the old Characters/Shooting/Melee/Support buckets load into
-  Workhorse, Hammer, Hammer and Utility respectively.
+  Workhorse, Heavy, Heavy and Utility respectively.
 - Invalid saved rows are discarded; stale references remain removable and do not
   contribute to totals. Unavailable storage displays a session-only warning.
 

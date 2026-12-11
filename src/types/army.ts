@@ -1,10 +1,20 @@
+const WORKHORSE_MIN = 115;
+const WORKHORSE_MAX = 220;
+const HEAVY_MIN = 225;
+
 export const BUCKETS = [
-  { id: 'hammer', name: 'Hammer', description: 'Primary damage dealers' },
-  { id: 'workhorse', name: 'Workhorse', description: 'Leaders & mainline units' },
-  { id: 'utility', name: 'Utility', description: 'Scoring, screening & support' },
+  { id: 'hammer', name: 'Heavy', description: `${HEAVY_MIN} pts and up` },
+  { id: 'workhorse', name: 'Workhorse', description: `${WORKHORSE_MIN} to ${WORKHORSE_MAX} pts` },
+  { id: 'utility', name: 'Utility', description: `Under ${WORKHORSE_MIN} pts` },
   { id: 'enhancements', name: 'Enhancements & Upgrades', description: 'Detachment enhancements & upgrades' },
 ] as const;
 export type BucketId = typeof BUCKETS[number]['id'];
+export function bucketForPoints(points: number): BucketId | undefined {
+  if (points < WORKHORSE_MIN) return 'utility';
+  if (points <= WORKHORSE_MAX) return 'workhorse';
+  if (points >= HEAVY_MIN) return 'hammer';
+}
+
 // Buckets from before the Hammer/Workhorse/Utility split, mapped by role when old saves load.
 export const LEGACY_BUCKETS: Record<string, BucketId> = { characters: 'workhorse', shooting: 'hammer', melee: 'hammer', support: 'utility' };
 export type ArmyEntry = { instanceId: string; unitId: string; optionId: string; bucket: BucketId; upgrades?: { upgradeId: string; quantity: number }[] };

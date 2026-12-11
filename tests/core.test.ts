@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { findMunitorum, munitorum } from '../src/data/munitorum/index.ts';
 import { calculateTotalPoints, calculateBucketPoints, calculateRemainingPoints, calculateEntryPoints } from '../src/utils/points.ts';
 import { decodeArmy } from '../src/utils/storage.ts';
-import type { ArmyEntry } from '../src/types/army.ts';
+import { bucketForPoints, type ArmyEntry } from '../src/types/army.ts';
+test('unit point ranges include the stated endpoints', () => {
+  assert.deepEqual([110, 114, 115, 220, 221, 224, 225, 300].map(bucketForPoints),
+    ['utility', 'utility', 'workhorse', 'workhorse', undefined, undefined, 'hammer', 'hammer']);
+});
 test('duplicates, bucket movement, removals and over-limit totals are derived independently', () => {
   const unit = munitorum.units.find(unit => unit.id === 'captain')!;
   const entries: ArmyEntry[] = Array.from({ length: 26 }, (_, i) => ({ instanceId: String(i), unitId: unit.id, optionId: unit.options[0].id, bucket: i ? 'hammer' : 'workhorse' }));
